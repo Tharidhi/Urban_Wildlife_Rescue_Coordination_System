@@ -11,7 +11,7 @@ public class MatchEvaluation {
     public MatchEvaluation(RescueTeam team){
         this.team = team;
     }
-    void addProblems(String problem){
+    void addProblem(String problem){
         problems.add(problem);
     }
     void setScore(int score){

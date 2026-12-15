@@ -1,4 +1,4 @@
-public class Person {
+public abstract class Person {
     private String id;
     private String name;
     private String phone;
@@ -14,7 +14,6 @@ public class Person {
     public abstract String getRole();
 
     public String getId() {
-
         return id;
     }
     public String getName(){
@@ -30,12 +29,12 @@ public class Person {
 
     public String getContactDetails(){
         if (!phone.isEmpty() && !email.isEmpty()){
-            return phone + "enter phone or emiail" + email;
+            return phone +"/"+email;
         }
-        return phone.isEmpty() ? email.isEmpty();
+        return phone.isEmpty() ? email:phone;
     }
 @Override
     public String toString(){
-        return getRole()+ " " + "("+ getContactDetails() + ")";
+        return getRole()+ " " +name+ "("+ getContactDetails() + ")";
 }
 }

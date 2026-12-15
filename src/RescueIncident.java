@@ -1,5 +1,4 @@
-import javax.management.timer.TimerMBean;
-import javax.sql.rowset.spi.SyncResolver;
+
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -43,7 +42,7 @@ public class RescueIncident implements Comparable<RescueIncident>{
     }
 
     public boolean isPending(){
-        return status == InCidentStatus.PENDING || status == InCidentStatus.PENDING_ASSIGNMENT;
+        return status == IncidentStatus.PENDING;
     }
     public String getIncidentID(){
         return incidentID;
@@ -61,12 +60,12 @@ public class RescueIncident implements Comparable<RescueIncident>{
         return location;
     }
 
-    public boolean isImediateDanger() {
+    public boolean isImmediateDanger() {
         return immediateDanger;
     }
 
     public List<String> getSpecialRequirements() {
-        return specialRequirements.isEmpty() ? "": String.join(";", specialRequirements);
+        return new ArrayList<>(specialRequirements);
     }
 
     public Reporter getReporter() {
@@ -89,20 +88,20 @@ public class RescueIncident implements Comparable<RescueIncident>{
         return status;
     }
 
-    public RescueTeam getAssignedTeam(RescueTeam team) {
-        return assignedTeam = team;
-    }
+    public RescueTeam getAssignedTeam() { return assignedTeam; }
+    public void setAssignedTeam(RescueTeam team) { this.assignedTeam = team; }
+    public void setStatus(IncidentStatus status) { this.status = status; }
 
     public String getDetails(){
         StringBuilder sb = new StringBuilder();
         sb.append("Incident ID: ").append(incidentID).append('\n');
-        sb.append("Reported at: ").append(reportedAt.toString().replace('T',' ',)).append('\n');
+        sb.append("Reported at: ").append(reportedAt.toString().replace('T',' ')).append('\n');
         sb.append("Animal: ").append(animal.describe()).append("x").append(numberOfanimals).append('\n');
         sb.append("Location: ").append(location).append('\n');
         sb.append("Immediate danger: ").append(immediateDanger ? "Yes": "No").append('\n');
         sb.append("Special needs: ").append(specialRequirements.isEmpty() ? "None": getSpecialRequirementsText()).append('\n');
-        sb.append("Reporter: ").append(reporter.getName()).append("(").append(reporter.getContactDetails()).append(")"'\n');
-        sb.append("Priority: ").append(isAssessed() ? priorityCategory.getLable()+ "(score " +priorityScore+ ")" : "Not assessed").append('\n');
+        sb.append("Reporter: ").append(reporter.getName()).append("(").append(reporter.getContactDetails()).append('\n');
+        sb.append("Priority: ").append(isAssessed() ? priorityCategory.getLabel()+ "(score " +priorityScore+ ")" : "Not assessed").append('\n');
         sb.append("Status: ").append(status.getLabel()).append('\n');
         sb.append("Assigned team: ").append(assignedTeam == null? "-":assignedTeam.getTeamID()+ " "+ assignedTeam.getTeamName());
         return sb.toString();
@@ -119,8 +118,8 @@ public class RescueIncident implements Comparable<RescueIncident>{
         if (s != 0){
             return s;
         }
-        int t - reportedAt.compareTo(other.reportedAt);
-        return t != 0? : incidentID.compareTo(other.incidentID);
+        int t= reportedAt.compareTo(other.reportedAt);
+        return t != 0? t : incidentID.compareTo(other.incidentID);
     }
 
     @Override

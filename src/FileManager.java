@@ -104,8 +104,8 @@ import java.util.Set;
                     List<String> f = CsvUtil.parseLine(line);
                     requireFieldCount(f, INCIDENT_HEADER.size());
                     RescueIncident incident = parseIncident(f, teams);
-                    if (!seen.add(incident.getIncidentId())) {
-                        throw new DuplicateIncidentException("Duplicate incident ID " + incident.getIncidentId());
+                    if (!seen.add(incident.getIncidentID())) {
+                        throw new DuplicateIncidentException("Duplicate incident ID " + incident.getIncidentID());
                     }
                     result.addItem(incident);
                 } catch (RescueException | RuntimeException e) {
@@ -174,7 +174,7 @@ import java.util.Set;
 
         private RescueIncident parseIncident(List<String> f, Map<String, RescueTeam> teams) throws RescueException {
             String id = Validator.requireNonBlank("Incident ID", f.get(0));
-            Animal animal = AnimalFactory.create(f.get(1), Condition.fromString(f.get(2)));
+            Animal animal = AnimalCreator.create(f.get(1), AnimalCondition.fromString(f.get(2)));
             String location = Validator.validateLocation(f.get(3));
             int count = Validator.parsePositiveInt("Number of animals", f.get(4));
             boolean danger = Validator.parseYesNo("Immediate danger", f.get(5));
@@ -248,7 +248,7 @@ import java.util.Set;
                     categories.add(a.name());
                 }
                 TeamStatus manual = t.getStatus() == TeamStatus.UNAVAILABLE ? TeamStatus.UNAVAILABLE : TeamStatus.AVAILABLE;
-                lines.add(CsvUtil.toLine(Arrays.asList(t.getTeamId(), t.getTeamName(), String.join(";", t.getMembers()),
+                lines.add(CsvUtil.toLine(Arrays.asList(t.getTeamID(), t.getTeamName(), String.join(";", t.getMembers()),
                         String.join(";", categories), String.join(";", t.getRescueSkills()), String.join(";", equipment),
                         manual.name(), String.valueOf(t.getMaxSimultaneousIncidents()))));
             }
@@ -258,11 +258,11 @@ import java.util.Set;
 
         public void saveIncidents(Collection<RescueIncident> incidents) throws FileOperationException {
             List<RescueIncident> sorted = new ArrayList<>(incidents);
-            sorted.sort(Comparator.comparing(RescueIncident::getIncidentId));
+            sorted.sort(Comparator.comparing(RescueIncident::getIncidentID));
             List<String> lines = new ArrayList<>();
             lines.add(CsvUtil.toLine(INCIDENT_HEADER));
             for (RescueIncident i : sorted) {
-                lines.add(CsvUtil.toLine(Arrays.asList(i.getIncidentId(), i.getAnimal().getAnimalType().name(),
+                lines.add(CsvUtil.toLine(Arrays.asList(i.getIncidentID(), i.getAnimal().getAnimalType().name(),
                         i.getAnimal().getCondition().name(), i.getLocation(), String.valueOf(i.getNumberOfAnimals()),
                         i.isImmediateDanger() ? "yes" : "no", i.getSpecialRequirementsText(), i.getReporter().getName(),
                         i.getReporter().getPhone(), i.getReporter().getEmail(),

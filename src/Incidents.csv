@@ -1,0 +1,7 @@
+incidentId,animalType,condition,location,numberOfAnimals,immediateDanger,specialRequirements,reporterName,reporterPhone,reporterEmail,priorityScore,priorityCategory,status,assignedTeamId,reportedAt
+INC-0001,BIRD,INJURED,"Galle Road, Colombo 03",1,yes,climbing equipment,Amal Jayasinghe,0771234567,amal@example.com,84,CRITICAL,PENDING,,2026-11-28T08:15:00
+INC-0002,MAMMAL,TRAPPED,"Independence Avenue, Colombo 07",1,no,animal carrier,Sithara Perera,0712223344,,37,MEDIUM,ASSIGNED,T003,2026-11-28T09:40:00
+INC-0003,REPTILE,DISPLACED,"Viharamahadevi Park, Colombo 07",1,no,,Kamal Fonseka,0755566778,kamal@example.com,19,LOW,COMPLETED,T002,2026-11-26T14:05:00
+INC-0004,BIRD,ABANDONED,"Mount Lavinia Beach Garden",3,no,,Ayesha Rahman,0769988776,,31,LOW,IN_PROGRESS,T001,2026-11-27T16:30:00
+INC-0005,MAMMAL,INJURED,"Kandy Road Overpass, Kelaniya",2,yes,ladder,Dinuka Silva,0701112233,dinuka@example.com,89,CRITICAL,PENDING_ASSIGNMENT,,2026-11-29T07:50:00
+INC-0006,AMPHIBIAN,DISPLACED,"Colombo Port Construction Site",10,no,,Lakmal Herath,0778877665,,40,MEDIUM,PENDING,,2026-11-29T11:20:00

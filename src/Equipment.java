@@ -1,5 +1,4 @@
-import javax.xml.crypto.dsig.spec.XSLTTransformParameterSpec;
-import javax.xml.validation.Validator;
+
 import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.List;
@@ -13,15 +12,15 @@ public class Equipment {
     private Set<AnimalType> suitableFor;
     private boolean available = true;
 
-    public Equipment(String equipmentID, String name, String type, int quantity, Set<AnimalTYpe> suitableFor) throws InavalidTeamException{
+    public Equipment(String equipmentID, String name, String type, int quantity, Set<AnimalType> suitableFor) throws InvalidTeamException{
         if (name == null || name.trim().isEmpty()){
-            throw new InavalidTeamException("Equipment name is required");
+            throw new InvalidTeamException("Equipment name is required");
         }
         if (type == null || type.trim().isEmpty()){
-            throw new InavalidTeamException("Equipment type is required for "+ name);
+            throw new InvalidTeamException("Equipment type is required for "+ name);
         }
         if (quantity < 0){
-            throw new InavalidTeamException("Equipment quantity cannot be negative for "+ name)
+            throw new InvalidTeamException("Equipment quantity cannot be negative for "+ name);
         }
         this.equipmentID = equipmentID;
         this.name = name.trim();
@@ -40,19 +39,19 @@ public class Equipment {
         try{
             qty = Integer.parseInt(p[2].trim());
         } catch (NumberFormatException e){
-            throw new InvalidTeamExcpeton("Equipment quantity "+ p[2].trim() +" is not a number"");
+            throw new InvalidTeamException("Equipment quantity "+ p[2].trim() +" is not a number");
         }
-        Set<AnimalTYpe> tYpes = EnumSet.noneOf(AnimalType.class);
+        Set<AnimalType> tYpes = EnumSet.noneOf(AnimalType.class);
         if (p.length > 3){
             for (String t : Validator.splitList(p[3], "/")){
                 try{
                     tYpes.add(AnimalType.fromString(t));
                 }catch (InvalidAnimalTypeException e){
-                    throw new InvaldTeamException("Equipment " + p[0].trim() + ":" + e.getMessage());
+                    throw new InvalidTeamException("Equipment " + p[0].trim() + ":" + e.getMessage());
                 }
             }
         }
-        return new Equipment(id, p[0],p[1], qty, tYpes)
+        return new Equipment(id, p[0],p[1], qty, tYpes);
     }
 
     public String toSpec(){
@@ -79,7 +78,7 @@ public class Equipment {
     public boolean isSuitableFor(AnimalType animalType){
         return suitableFor.contains(animalType);
     }
-    public boolean matchesRequirments(String requirement){
+    public boolean matchesRequirment(String requirement){
         String r = requirement == null? "" : requirement.trim().toLowerCase();
         if (r.isEmpty()){
             return true;
@@ -106,7 +105,7 @@ public class Equipment {
         return quantity;
     }
 
-    public Set<AnimlaType> getSuitableFor(){
+    public Set<AnimalType> getSuitableFor(){
         return EnumSet.copyOf(suitableFor);
     }
 

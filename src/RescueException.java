@@ -5,7 +5,7 @@ public class RescueException extends Exception{
         super(message);
     }
 
-    private RescueException(String message, Throwable cause){
+    public RescueException(String message, Throwable cause){
         super(message, cause);
     }
 }

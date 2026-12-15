@@ -1,11 +1,12 @@
 import java.util.ArrayList;
+import java.util.List;
 
-public class LoadResult {
+public class LoadResult<T> {
     private List<T> items = new ArrayList<>();
     private List<String> errors = new ArrayList<>();
 
-    public void addItem(){
-        items.add(item);
+    public void addItem(T item){
+        items.add( item);
     }
     public void addError(String message){
         errors.add(message);

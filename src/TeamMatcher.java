@@ -3,13 +3,15 @@ import java.util.Collection;
 import java.util.Comparator;
 import java.util.List;
 
+
 public class TeamMatcher {
+
     public MatchEvaluation evaluate(RescueTeam team, RescueIncident incident) {
         MatchEvaluation result = new MatchEvaluation(team);
         AnimalType type = incident.getAnimal().getAnimalType();
 
         if (team.getStatus() == TeamStatus.UNAVAILABLE) {
-            result.addProblem("Team is unavailable");
+            result.addProblem("team is unavailable");
         } else if (!team.isAvailable()) {
             result.addProblem("at maximum workload (" + team.getCurrentIncidents() + "/" + team.getMaxSimultaneousIncidents() + ")");
         }
@@ -18,13 +20,13 @@ public class TeamMatcher {
         }
         List<String> missingSkills = team.findMissingSkills(incident.getAnimal().getRequiredSkills());
         if (!missingSkills.isEmpty()) {
-            result.addProblem("missing skills: " + String.join(",", missingSkills));
+            result.addProblem("missing skills: " + String.join(", ", missingSkills));
         }
         List<String> missingEquipment = team.findMissingEquipment(incident.getSpecialRequirements(), type);
         if (!missingEquipment.isEmpty()) {
-            result.addProblem("missing equipment: " + String.join(",", missingEquipment));
+            result.addProblem("missing equipment: " + String.join(", ", missingEquipment));
         }
-        if (result.isSuitale()) {
+        if (result.isSuitable()) {
             result.setScore(score(team, incident));
         }
         return result;
@@ -36,51 +38,54 @@ public class TeamMatcher {
         if (team.getAnimalCategories().size() == 1) {
             score += 15;
         }
-
         int extraSkills = team.getRescueSkills().size() - incident.getAnimal().getRequiredSkills().size();
         score += Math.max(0, Math.min(extraSkills, 3)) * 5;
         return Math.min(score, 100);
     }
 
-    public List<MatchEvaluation> evaluatAll(RescueIncident incident, Collection<RescueTeam> teams) {
+    public List<MatchEvaluation> evaluateAll(RescueIncident incident, Collection<RescueTeam> teams) {
         List<MatchEvaluation> all = new ArrayList<>();
         for (RescueTeam t : teams) {
             all.add(evaluate(t, incident));
         }
-        all.sort(Comparator.comparing(MatchEvaluation m) ->
-        !m.isSuitable().thenComparing(Comparator.comparingInt(MatchEvaluation::getScore).reserved())).
-        thenComapring(m -> m.getTeam().getTeamID()));
+        all.sort(Comparator.comparing((MatchEvaluation m) -> !m.isSuitable())
+                .thenComparing(Comparator.comparingInt(MatchEvaluation::getScore).reversed())
+                .thenComparing(m -> m.getTeam().getTeamID()));
         return all;
     }
 
-    public List<MatchEvaluation> findSuitableTeams(RescueIncident incident, Collection<RescueTeam>teams) {
+    /** Suitable teams only, best match first. */
+    public List<MatchEvaluation> findSuitableTeams(RescueIncident incident, Collection<RescueTeam> teams) {
         List<MatchEvaluation> suitable = new ArrayList<>();
-        for (MatchEvaluation m : evaluatAll(incident,teams)){
-            if (m.isSuitable()){
-                suitable.add(m)
+        for (MatchEvaluation m : evaluateAll(incident, teams)) {
+            if (m.isSuitable()) {
+                suitable.add(m);
             }
         }
         return suitable;
     }
 
-    public void verifyAssignable (RescueTeam team, RescueIncident incident) throws RescurException{
+    /** Throws a specific exception explaining why the team cannot be assigned to the incident. */
+    public void verifyAssignable(RescueTeam team, RescueIncident incident) throws RescueException {
         AnimalType type = incident.getAnimal().getAnimalType();
-        if (team.getStatus() == TeamStatus.UNAVAILABLE){
-            throw new TeamUnavailableException("Team "+team.getTeamID()+ "is currently unavailable");
+        if (team.getStatus() == TeamStatus.UNAVAILABLE) {
+            throw new TeamUnavailableException("Team " + team.getTeamID() + " is currently unavailable.");
         }
-        if (!team.isAvailable()){
-            throw new TeamUnavailableException("Team "+team.getTeamID()+ "is currently at work. (" +team.getCurrentIncidents()+"/"+team.getMaxSimultaneousIncidents()+")");
+        if (!team.isAvailable()) {
+            throw new TeamUnavailableException("Team " + team.getTeamID() + " is at maximum workload ("
+                    + team.getCurrentIncidents() + "/" + team.getMaxSimultaneousIncidents() + ").");
         }
-        if (!team.canHandle(type)){
-            throw new InavalidTeamException("Team" +team.getTeamID()+ "does not handle "+type.getLabel().toLowerCase()+"s");
+        if (!team.canHandle(type)) {
+            throw new InvalidTeamException("Team " + team.getTeamID() + " does not handle " + type.getLabel().toLowerCase() + "s.");
         }
         List<String> missingSkills = team.findMissingSkills(incident.getAnimal().getRequiredSkills());
-        if (!missingSkills.isEmpty()){
-            throw new InavalidTeamException("Team "  +team.getTeamID()+ "lacks required skills: " +String.join(",",missingSkills));
+        if (!missingSkills.isEmpty()) {
+            throw new InvalidTeamException("Team " + team.getTeamID() + " lacks required skills: " + String.join(", ", missingSkills) + ".");
         }
-        List<String> missingEquipment = team.findMissingEquipments(incident.getSpecialRequirements(),type);
-        if (!missingEquipment.isEmpty()){
-            throw new MissingEquipmentException("Team "+team.getTeamID()+ "does not have the required equipiment: " +String.join(", ",missingEquipment));
+        List<String> missingEquipment = team.findMissingEquipment(incident.getSpecialRequirements(), type);
+        if (!missingEquipment.isEmpty()) {
+            throw new MissingEquipmentException("Team " + team.getTeamID() + " does not have the required equipment: "
+                    + String.join(", ", missingEquipment) + ".");
         }
     }
 }

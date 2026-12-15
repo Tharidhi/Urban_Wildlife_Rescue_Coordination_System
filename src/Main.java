@@ -1,13 +1,23 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-void main() {
-    //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-    // to see how IntelliJ IDEA suggests fixing it.
-    IO.println(String.format("Hello and welcome!"));
+public class Main {
+    public static void main(String[] args) {
+        String dataDir = args.length > 0 ? args[0] : "data";
+        AppLogger.configure("logs");
+        AppLogger.get().info("Application starting with data directory " + dataDir);
 
-    for (int i = 1; i <= 5; i++) {
-        //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-        // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        IO.println("i = " + i);
+        FileManager fileManager = new FileManager(dataDir, "reports");
+        IncidentManager manager = new IncidentManager(fileManager, new PriorityCalculator(), new TeamMatcher());
+        try {
+            manager.loadData();
+        } catch (FileOperationException e) {
+            System.out.println("WARNING: could not load data - " + e.getMessage());
+            System.out.println("The system will start empty. Register teams from the menu (option 4).");
+            AppLogger.get().severe("Start-up load failed: " + e.getMessage());
+        }
+        RescueCoordinator coordinator = new RescueCoordinator("COORD-01", "Rescue Coordinator", "0112345678",
+                "coordinator@example", manager);
+        ConcurrentProcessor processor = new ConcurrentProcessor(manager, 4);
+        new ConsoleUI(manager, coordinator, processor).run();
+        AppLogger.get().info("Application finished");
     }
 }
+

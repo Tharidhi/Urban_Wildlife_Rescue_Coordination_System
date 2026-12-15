@@ -38,7 +38,7 @@ public class IncidentRequest {
     }
 
     public String getCondition() {
-        return conditions;
+        return condition;
     }
 
     public String getLocation() {

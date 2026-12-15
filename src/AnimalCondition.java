@@ -1,7 +1,6 @@
 import java.util.Arrays;
-import java.util.concurrent.Callable;
 
-public enum Condition {
+public enum AnimalCondition {
     INJURED(40,"first aid"),
     TRAPPED(30,"technical rescue"),
     ABANDONED(20,null),
@@ -10,7 +9,7 @@ public enum Condition {
     private int weight;
     private String extraSkill;
 
-    Condition(int weight, String extraSkill){
+    AnimalCondition(int weight, String extraSkill){
         this.weight = weight;
         this.extraSkill = extraSkill;
     }
@@ -21,11 +20,11 @@ public enum Condition {
         return extraSkill;
     }
 
-    public static Condition fromString(String text) throws InvalidInputException {
+    public static AnimalCondition fromString(String text) throws InvalidInputException {
         if (text == null || text.trim().isEmpty()) {
             throw new InvalidInputException("Animal condition is required. Valid values: " + Arrays.toString(values()));
         }
-        for (Condition c : values()) {
+        for (AnimalCondition c : values()) {
             if (c.name().equalsIgnoreCase(text.trim())) {
                 return c;
             }

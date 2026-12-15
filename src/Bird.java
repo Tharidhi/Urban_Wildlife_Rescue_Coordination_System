@@ -1,5 +1,5 @@
 public class Bird extends Animal{
-    public Bird(animalCondition condition){
+    public Bird(AnimalCondition condition){
         super(condition);
     }
 
@@ -14,6 +14,6 @@ public class Bird extends Animal{
 
     @Override
     protected String getHandlingSkill(){
-        return "Bird Missing!!!";
+        return "bird missing";
     }
 }

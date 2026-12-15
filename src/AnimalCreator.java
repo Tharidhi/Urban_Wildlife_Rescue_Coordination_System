@@ -2,8 +2,8 @@ public class AnimalCreator {
     private AnimalCreator(){
     }
 
-    public static Animal create(String type, AnimalCondition condition)throws InvalidAnimalTYpeEception{
-        return create(AnimalType.formString(type), condition);
+    public static Animal create(String type, AnimalCondition condition)throws InvalidAnimalTypeException{
+        return create(AnimalType.fromString(type), condition);
     }
 
     public static Animal create(AnimalType type, AnimalCondition condition){

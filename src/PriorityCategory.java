@@ -1,5 +1,5 @@
 import java.util.Arrays;
-import java.util.SplittableRandom;
+
 
 public enum PriorityCategory {
     CRITICAL("Critical",75),
@@ -22,9 +22,9 @@ public enum PriorityCategory {
         return minScore;
     }
 
-    public static PriorityCategory fromScore(int score) throws InvaliPriorityException{
+    public static PriorityCategory fromScore(int score) throws InvalidPriorityException{
         if (score <0 || score >100){
-            throw new InvaliPriorityException("Priority score must be between 0 and 100 (got: "+score+")");
+            throw new InvalidPriorityException("Priority score must be between 0 and 100 (got: "+score+")");
         }
         for (PriorityCategory c : values()){
             if (score >= c.minScore){
@@ -33,15 +33,15 @@ public enum PriorityCategory {
         }
         return LOW;
     }
-    public static PriorityCategory fromString(String text) throws InvaliPriorityException{
+    public static PriorityCategory fromString(String text) throws InvalidPriorityException{
         if (text == null || text.trim().isEmpty()){
-            throw new InvaliPriorityException("Priority category is required. Valid values: "+ Arrays.toString(values()));
+            throw new InvalidPriorityException("Priority category is required. Valid values: "+ Arrays.toString(values()));
         }
         for (PriorityCategory c : values()){
             if (c.name().equalsIgnoreCase(text.trim())){
                 return c;
             }
         }
-        throw new InvaliPriorityException("Invalid priority category " +text.trim()+ ". Valid values: "+Arrays.toString(values()));
+        throw new InvalidPriorityException("Invalid priority category " +text.trim()+ ". Valid values: "+Arrays.toString(values()));
     }
 }

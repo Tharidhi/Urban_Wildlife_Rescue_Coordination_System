@@ -5,7 +5,7 @@ public enum TeamStatus {
     ASSIGNED("Assigned"),
     UNAVAILABLE("Unavailable");
 
-    private String lable;
+    private String label;
 
     TeamStatus(String label){
         this.label = label;
@@ -15,7 +15,7 @@ public enum TeamStatus {
         return label;
     }
     public static TeamStatus fromString(String text) throws InvalidTeamException{
-        if (next == null || text.trim().isEmpty()){
+        if (text == null || text.trim().isEmpty()){
             throw new InvalidTeamException("Team status is required. Valid values: "+ Arrays.toString(values()));
         }
 

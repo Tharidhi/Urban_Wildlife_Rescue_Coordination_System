@@ -3,7 +3,7 @@ public class Amphibian extends Animal{
         super(condition);
     }
     @Override
-    public AnimalTYpe getAnimlaType(){
+    public AnimalType getAnimalType(){
         return AnimalType.AMPHIBIAN;
     }
     @Override
@@ -13,6 +13,6 @@ public class Amphibian extends Animal{
 
     @Override
     protected String getHandlingSkill(){
-        return "Amphibian Handling!!";
+        return "amphibian handling";
     }
 }

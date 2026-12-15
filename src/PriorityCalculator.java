@@ -1,4 +1,4 @@
-import com.sun.source.tree.BreakTree;
+
 
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -11,6 +11,8 @@ public class PriorityCalculator {
     private static Map<String, Integer> LOCATION_RISK= new LinkedHashMap<>();
 
     static {
+        LOCATION_RISK.put("highway",10);
+        LOCATION_RISK.put("motorway",10);
         LOCATION_RISK.put("road",10);
         LOCATION_RISK.put("railway",10);
         LOCATION_RISK.put("drain",9);
@@ -24,19 +26,19 @@ public class PriorityCalculator {
         if (incident == null) {
             throw new InvalidPriorityException("Cannot calculate priority: incident is missing!!");
         }
-        if (incident.getNumberOfanimals() < 1) {
+        if (incident.getNumberOfAnimals() < 1) {
             throw new InvalidPriorityException("Cannot calculate priority: number os animals must be at least 1.");
         }
         if (incident.getLocation() == null || incident.getLocation().trim().isEmpty()) {
             throw new InvalidPriorityException("Cannot calculate priority: location is missing!!");
         }
         int score = incident.getAnimal().getCondition().getWeight();
-        if (incident.isImediateDanger()) {
+        if (incident.isImmediateDanger()) {
             score += DANGER_POINTS;
         }
-        score += Math.min(incident.getNumberOfanimals(), MAX_COUNTED_ANIMALS) * POINTS_PER_ANIMAL;
+        score += Math.min(incident.getNumberOfAnimals(), MAX_COUNTED_ANIMALS) * POINTS_PER_ANIMAL;
         score += locationRisk(incident.getLocation());
-        score += incident.getAnimal().getRiskFActor();
+        score += incident.getAnimal().getRiskFactor();
         return Math.min(score,100);
     }
 

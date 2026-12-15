@@ -16,14 +16,15 @@ public enum IncidentStatus {
         return label;
     }
     public static IncidentStatus fromString(String text) throws InvalidInputException {
-        if (next == null || text.trim().isEmpty()) {
+        if (text == null || text.trim().isEmpty()) {
             throw new InvalidInputException("Incident status is required. Valid values: " + Arrays.toString(values()));
         }
-        String t = text.trim().toUpperCase().replace(' ', '-').replace('-', ' ');
+        String t = text.trim().toUpperCase().replace(' ', '_').replace('-', '_');
         for (IncidentStatus s : values()) {
             if (s.name().equals(t)) {
                 return s;
             }
         }
+        throw new InvalidInputException("Invalid incident status '" + text.trim() + "'. Valid values: " + Arrays.toString(values()));
     }
 }

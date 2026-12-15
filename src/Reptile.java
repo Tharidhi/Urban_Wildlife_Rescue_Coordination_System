@@ -1,5 +1,5 @@
 public class Reptile extends Animal{
-    public Reptile(animalCondition condition){
+    public Reptile(AnimalCondition condition){
         super(condition);
     }
 
@@ -14,7 +14,7 @@ public class Reptile extends Animal{
     }
 
     @Override
-    protected String getHandlingkill(){
-        return "Reptile Missing!!";
+    protected String getHandlingSkill(){
+        return "reptile handling";
     }
 }

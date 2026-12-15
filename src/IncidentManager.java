@@ -36,21 +36,21 @@ import java.util.concurrent.atomic.AtomicInteger;
 
             LoadResult<RescueTeam> teamResult = fileManager.loadTeams();
             for (RescueTeam t : teamResult.getItems()) {
-                teams.put(t.getTeamId(), t);
+                teams.put(t.getTeamID(), t);
             }
             loadWarnings.addAll(teamResult.getErrors());
 
             LoadResult<RescueIncident> incidentResult = fileManager.loadIncidents(teams);
             for (RescueIncident i : incidentResult.getItems()) {
-                incidents.put(i.getIncidentId(), i);
-                updateCounter(i.getIncidentId());
+                incidents.put(i.getIncidentID(), i);
+                updateCounter(i.getIncidentID());
                 RescueTeam team = i.getAssignedTeam();
                 if (team != null && (i.getStatus() == IncidentStatus.ASSIGNED || i.getStatus() == IncidentStatus.IN_PROGRESS)) {
                     try {
-                        team.assignIncident(i.getIncidentId());
+                        team.assignIncident(i.getIncidentID());
                     } catch (RescueException e) {
-                        loadWarnings.add("Incident " + i.getIncidentId() + " exceeds the workload limit of team "
-                                + team.getTeamId() + ": " + e.getMessage());
+                        loadWarnings.add("Incident " + i.getIncidentID() + " exceeds the workload limit of team "
+                                + team.getTeamID() + ": " + e.getMessage());
                     }
                 }
             }
@@ -76,7 +76,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 
         public RescueIncident reportIncident(IncidentRequest request, boolean autosave) throws RescueException {
             Validator.validateContact(request.getReporterName(), request.getReporterPhone(), request.getReporterEmail());
-            Animal animal = AnimalFactory.create(request.getAnimalType(), Condition.fromString(request.getCondition()));
+            Animal animal = AnimalCreator.create(request.getAnimalType(), AnimalCondition.fromString(request.getCondition()));
             String location = Validator.validateLocation(request.getLocation());
             if (request.getNumberOfAnimals() < 1) {
                 throw new InvalidInputException("Number of animals must be at least 1.");
@@ -120,13 +120,6 @@ import java.util.concurrent.atomic.AtomicInteger;
                         + "; teams can only be searched for pending incidents.");
             }
             List<MatchEvaluation> matches = matcher.findSuitableTeams(incident, teams.values());
-            IncidentStatus newStatus = matches.isEmpty() ? IncidentStatus.PENDING_ASSIGNMENT : IncidentStatus.PENDING;
-            if (incident.getStatus() != newStatus) {
-                incident.setStatus(newStatus);
-                AppLogger.get().info("Incident " + incidentId + " is now " + newStatus.getLabel());
-                saveIncidents();
-            }
-            return matches;
         }
 
 
@@ -152,7 +145,7 @@ import java.util.concurrent.atomic.AtomicInteger;
         }
 
         private void performAssignment(RescueIncident incident, RescueTeam team) throws RescueException {
-            team.assignIncident(incident.getIncidentId());
+            team.assignIncident(incident.getIncidentID());
             incident.setAssignedTeam(team);
             incident.setStatus(IncidentStatus.ASSIGNED);
             AppLogger.get().info("Incident " + incident.getIncidentId() + " assigned to team " + team.getTeamId());
@@ -202,7 +195,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 
         public synchronized void registerTeam(RescueTeam team) throws RescueException {
-            if (teams.putIfAbsent(team.getTeamId(), team) != null) {
+            if (teams.putIfAbsent(team.getTeamID(), team) != null) {
                 throw new InvalidTeamException("A team with ID " + team.getTeamId() + " already exists.");
             }
             AppLogger.get().info("Team registered: " + team);
@@ -222,12 +215,11 @@ import java.util.concurrent.atomic.AtomicInteger;
             for (RescueIncident incident : getPendingIncidents()) {
                 List<MatchEvaluation> matches = matcher.findSuitableTeams(incident, teams.values());
                 if (matches.isEmpty()) {
-                    incident.setStatus(IncidentStatus.PENDING_ASSIGNMENT);
                     messages.add(incident.getIncidentId() + " (" + label(incident) + "): no suitable team - Pending Assignment");
                 } else {
                     RescueTeam best = matches.get(0).getTeam();
                     performAssignment(incident, best);
-                    messages.add(incident.getIncidentId() + " (" + label(incident) + "): assigned to " + best.getTeamId()
+                    messages.add(incident.getIncidentID() + " (" + label(incident) + "): assigned to " + best.getTeamId()
                             + " " + best.getTeamName());
                 }
             }
@@ -264,7 +256,6 @@ import java.util.concurrent.atomic.AtomicInteger;
             sb.append("Completed            : ").append(counts.get(IncidentStatus.COMPLETED)).append('\n');
             sb.append("In progress          : ").append(counts.get(IncidentStatus.IN_PROGRESS)).append('\n');
             sb.append("Assigned             : ").append(counts.get(IncidentStatus.ASSIGNED)).append('\n');
-            sb.append("Pending assignment   : ").append(counts.get(IncidentStatus.PENDING_ASSIGNMENT)).append('\n');
             sb.append("Pending              : ").append(counts.get(IncidentStatus.PENDING)).append('\n');
 
             sb.append("\n--- COMPLETED INCIDENTS ---\n");
@@ -297,7 +288,7 @@ import java.util.concurrent.atomic.AtomicInteger;
             sb.append(String.format("%-9s %-22s %-9s %-26s %-10s %-18s%n", "ID", "Animal", "Priority", "Location", "Team", "Status"));
             for (RescueIncident i : rows) {
                 String loc = i.getLocation().length() > 25 ? i.getLocation().substring(0, 24) + "~" : i.getLocation();
-                sb.append(String.format("%-9s %-22s %-9s %-26s %-10s %-18s%n", i.getIncidentId(),
+                sb.append(String.format("%-9s %-22s %-9s %-26s %-10s %-18s%n", i.getIncidentID(),
                         i.getAnimal().describe() + " x" + i.getNumberOfAnimals(),
                         i.isAssessed() ? i.getPriorityCategory().getLabel() : "-", loc,
                         i.getAssignedTeam() == null ? "-" : i.getAssignedTeam().getTeamId(), i.getStatus().getLabel()));
@@ -327,7 +318,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 
         public List<RescueIncident> getAllIncidents() {
             List<RescueIncident> list = new ArrayList<>(incidents.values());
-            list.sort(Comparator.comparing(RescueIncident::getIncidentId));
+            list.sort(Comparator.comparing(RescueIncident::getIncidentID));
             return list;
         }
 
@@ -345,7 +336,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 
         public List<RescueTeam> getTeams() {
             List<RescueTeam> list = new ArrayList<>(teams.values());
-            list.sort(Comparator.comparing(RescueTeam::getTeamId));
+            list.sort(Comparator.comparing(RescueTeam::getTeamID));
             return list;
         }
 

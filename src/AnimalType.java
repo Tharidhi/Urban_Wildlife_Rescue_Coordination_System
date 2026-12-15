@@ -1,6 +1,5 @@
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.SplittableRandom;
+
 
 public enum AnimalType {
     BIRD("Bird"),
@@ -19,7 +18,7 @@ public enum AnimalType {
     }
 
     public static AnimalType fromString(String text) throws InvalidAnimalTypeException{
-        if (next == null || text.trim().isEmpty()){
+        if (text == null || text.trim().isEmpty()){
             throw new InvalidAnimalTypeException("Animal type is required. Valid types: "+ Arrays.toString(values()));
         }
         String t = text.trim();
