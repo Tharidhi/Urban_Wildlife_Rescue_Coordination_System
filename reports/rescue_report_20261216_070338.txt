@@ -1,0 +1,26 @@
+==============================================================
+  URBAN WILDLIFE RESCUE - INCIDENT REPORT
+  Generated: 2026-12-16 07:03:38
+==============================================================
+Total incidents      : 7
+Completed            : 1
+In progress          : 2
+Assigned             : 1
+Pending              : 3
+
+--- COMPLETED INCIDENTS ---
+ID        Animal                 Priority  Location                   Team       Status            
+INC-0003  Reptile( displaced ) x1 Low       Viharamahadevi Park, Col~  T002       Completed         
+
+--- ACTIVE INCIDENTS (assigned / in progress) ---
+ID        Animal                 Priority  Location                   Team       Status            
+INC-0002  Mammal( trapped ) x1   Medium    Independence Avenue, Col~  T003       Assigned          
+INC-0001  Bird( injured ) x1     Critical  Galle Road, Colombo 03     T001       In Progress       
+INC-0004  Bird( abandoned ) x3   Low       Mount Lavinia Beach Gard~  T001       In Progress       
+
+--- PENDING INCIDENTS (most urgent first) ---
+ID        Animal                 Priority  Location                   Team       Status            
+INC-0005  Mammal( injured ) x2   Critical  Kandy Road Overpass, Kel~  -          Pending           
+INC-0007  Mammal( injured ) x1   High      pond                       -          Pending           
+INC-0006  Amphibian( displaced ) x10 Medium    Colombo Port Constructio~  -          Pending           
+

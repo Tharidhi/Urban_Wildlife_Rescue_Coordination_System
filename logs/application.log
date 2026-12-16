@@ -11,3 +11,34 @@
 2026-12-16 06:32:12.412 [INFO] [main] Loaded 5 teams from data\teams.csv (0 rejected)
 2026-12-16 06:32:12.428 [INFO] [main] Loaded 6 incidents from data\incidents.csv (0 rejected)
 2026-12-16 06:32:12.431 [INFO] [main] System loaded: 5 teams, 6 incidents, 0 warnings
+2026-12-16 06:37:57.672 [INFO] [main] Incident reported: INC-0007 Mammal( injured ) @ pond [Pending] priority HIGH (56)
+2026-12-16 06:37:57.678 [INFO] [main] Saved 7 incidents to data\incidents.csv
+2026-12-16 06:40:19.384 [WARNING] [main] Operation failed: Invalid phone number '09761'.
+2026-12-16 06:42:33.367 [WARNING] [main] Operation failed: No incident found with ID '0001'.
+2026-12-16 06:45:52.751 [WARNING] [main] Operation failed: No incident found with ID '0001'.
+2026-12-16 06:46:39.554 [INFO] [main] Priority assessed for INC-0003: LOW (16)
+2026-12-16 06:46:39.557 [INFO] [main] Saved 7 incidents to data\incidents.csv
+2026-12-16 06:49:00.303 [INFO] [main] Team registered: 006 - fighters [Available, workload 0/2]
+2026-12-16 06:49:00.307 [INFO] [main] Saved 6 teams to data\teams.csv
+2026-12-16 06:50:25.878 [WARNING] [main] Operation failed: Team status is required. Valid values: [AVAILABLE, ASSIGNED, UNAVAILABLE]
+2026-12-16 06:51:18.814 [WARNING] [main] Operation failed: No incident found with ID '0005'.
+2026-12-16 06:52:51.200 [WARNING] [main] Operation failed: Team T004 does not have the required equipment: climbing equipment.
+2026-12-16 06:54:24.723 [WARNING] [main] Operation failed: Incident INC-0002 is already Assigned.
+2026-12-16 06:55:59.632 [WARNING] [main] Operation failed: Cannot change INC-0005 from Pending to Completed. Assign a team first.
+2026-12-16 06:57:05.910 [WARNING] [main] Operation failed: Team T003 does not have the required equipment: ladder.
+2026-12-16 06:58:47.483 [WARNING] [main] Operation failed: Team T005 is currently unavailable.
+2026-12-16 07:00:01.640 [WARNING] [main] Operation failed: Invalid incident status 'complleted'. Valid values: [PENDING, ASSIGNED, IN_PROGRESS, COMPLETED]
+2026-12-16 07:00:18.041 [WARNING] [main] Operation failed: Cannot change INC-0001 from Pending to Completed. Assign a team first.
+2026-12-16 07:00:48.086 [INFO] [main] Incident INC-0001 assigned to team T001
+2026-12-16 07:00:48.090 [INFO] [main] Saved 7 incidents to data\incidents.csv
+2026-12-16 07:01:46.003 [WARNING] [main] Operation failed: Cannot change INC-0001 from Assigned to Completed.
+2026-12-16 07:02:03.587 [INFO] [main] Incident INC-0001 status ASSIGNED -> IN_PROGRESS
+2026-12-16 07:02:03.590 [INFO] [main] Saved 7 incidents to data\incidents.csv
+2026-12-16 07:03:38.094 [INFO] [main] Report written to reports\rescue_report_20261216_070338.txt
+2026-12-16 07:05:57.911 [INFO] [main] Incident INC-0007 assigned to team T003
+2026-12-16 07:05:57.912 [INFO] [main] Incident INC-0006 assigned to team T002
+2026-12-16 07:05:57.914 [INFO] [main] Saved 7 incidents to data\incidents.csv
+2026-12-16 07:07:17.648 [WARNING] [main] Operation failed: Available must be Yes or No (got 'unavailable').
+2026-12-16 07:07:32.706 [INFO] [main] Team T003 set to UNAVAILABLE
+2026-12-16 07:07:32.709 [INFO] [main] Saved 6 teams to data\teams.csv
+2026-12-16 07:08:55.106 [INFO] [main] Application finished
