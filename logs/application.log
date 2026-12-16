@@ -1,0 +1,13 @@
+2026-12-16 06:24:56.157 [INFO] [main] Application starting with data directory data
+2026-12-16 06:24:56.198 [SEVERE] [main] Start-up load failed: Team file not found: data\teams.csv
+2026-12-16 06:28:01.747 [INFO] [main] Application starting with data directory data
+2026-12-16 06:28:01.783 [SEVERE] [main] Start-up load failed: Team file not found: data\teams.csv
+2026-12-16 06:31:13.383 [INFO] [main] Application starting with data directory data
+2026-12-16 06:31:13.438 [INFO] [main] Loaded 5 teams from data\teams.csv (0 rejected)
+2026-12-16 06:31:13.462 [WARNING] [main] Rejected CSV row - incidents.csv line 6: Invalid incident status 'PENDING_ASSIGNMENT'. Valid values: [PENDING, ASSIGNED, IN_PROGRESS, COMPLETED]
+2026-12-16 06:31:13.465 [INFO] [main] Loaded 5 incidents from data\incidents.csv (1 rejected)
+2026-12-16 06:31:13.470 [INFO] [main] System loaded: 5 teams, 5 incidents, 1 warnings
+2026-12-16 06:32:12.359 [INFO] [main] Application starting with data directory data
+2026-12-16 06:32:12.412 [INFO] [main] Loaded 5 teams from data\teams.csv (0 rejected)
+2026-12-16 06:32:12.428 [INFO] [main] Loaded 6 incidents from data\incidents.csv (0 rejected)
+2026-12-16 06:32:12.431 [INFO] [main] System loaded: 5 teams, 6 incidents, 0 warnings

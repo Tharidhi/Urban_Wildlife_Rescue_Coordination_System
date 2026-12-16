@@ -74,7 +74,7 @@ public class TestRunner {
                 IncidentManager m = newManager();
                 RescueIncident a = m.reportIncident(request("bird", "injured", "Galle Road, Colombo", 1, true, "climbing equipment"));
                 RescueIncident b = m.reportIncident(request("reptile", "displaced", "Town Hall Park", 1, false, ""));
-                check(a.getIncidentID().equals("INC-0001") && b.getIncidentID().equals("INC-0002"), "ids " + a.getIncidentID() + "," + b.getIncidentId());
+                check(a.getIncidentID().equals("INC-0001") && b.getIncidentID().equals("INC-0002"), "ids " + a.getIncidentID() + "," + b.getIncidentID());
                 check(a.getPriorityCategory() == PriorityCategory.CRITICAL, "a critical");
                 check(Files.readAllLines(csvDir(m).resolve("incidents.csv")).size() == 3, "header + 2 rows");
             });
@@ -170,8 +170,8 @@ public class TestRunner {
                 RescueIncident low = m.reportIncident(request("amphibian", "displaced", "Town Hall Park", 1, false, ""));
                 RescueIncident crit = m.reportIncident(request("amphibian", "injured", "Galle Road", 1, true, ""));
                 m.autoAssignPending();
-                check(crit.getStatus() == IncidentStatus.ASSIGNED && crit.getAssignedTeam().getTeamId().equals("S01"), "critical assigned first");
-                check(low.getStatus() != IncidentStatus.ASSIGNED || !low.getAssignedTeam().getTeamId().equals("S01"), "low must not take S01");
+                check(crit.getStatus() == IncidentStatus.ASSIGNED && crit.getAssignedTeam().getTeamID().equals("S01"), "critical assigned first");
+                check(low.getStatus() != IncidentStatus.ASSIGNED || !low.getAssignedTeam().getTeamID().equals("S01"), "low must not take S01");
             });
             test("Report contains completed and pending sections", () -> {
                 IncidentManager m = newManager();
@@ -194,7 +194,7 @@ public class TestRunner {
                 check(m2.getTeam("T001").getCurrentIncidents() == 1, "workload rebuilt");
                 check(m2.getLoadWarnings().isEmpty(), "unexpected warnings " + m2.getLoadWarnings());
                 RescueIncident next = m2.reportIncident(request("bird", "displaced", "Town Hall Park", 1, false, ""));
-                check(next.getIncidentID().equals("INC-0003"), "ID counter continues: " + next.getIncidentId());
+                check(next.getIncidentID().equals("INC-0003"), "ID counter continues: " + next.getIncidentID());
             });
             test("Invalid CSV rows are rejected individually and reported", () -> {
                 IncidentManager m = newManager();

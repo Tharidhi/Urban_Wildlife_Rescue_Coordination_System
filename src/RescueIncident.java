@@ -1,13 +1,14 @@
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
 public class RescueIncident implements Comparable<RescueIncident>{
     private String incidentID;
     private Animal animal;
-    private int numberOfanimals;
+    private int numberOfAnimals;
     private String location;
     private boolean immediateDanger;
     private List<String> specialRequirements;
@@ -20,10 +21,10 @@ public class RescueIncident implements Comparable<RescueIncident>{
     private RescueTeam assignedTeam;
 
 
-    public RescueIncident(String incidentID, Animal animal, int numberOfanimals, String location, boolean immediateDanger, List<String> specialRequirements, Reporter reporter, LocalDateTime reportedAt){
+    public RescueIncident(String incidentID, Animal animal, int numberOfAnimals, String location, boolean immediateDanger, List<String> specialRequirements, Reporter reporter, LocalDateTime reportedAt){
         this.incidentID = Objects.requireNonNull(incidentID,"IncidentID");
         this.animal = Objects.requireNonNull(animal, "Animal");
-        this.numberOfanimals = numberOfanimals;
+        this.numberOfAnimals = numberOfAnimals;
         this.location = location;
         this.immediateDanger = immediateDanger;
         this.specialRequirements = specialRequirements == null ? new ArrayList<>(): new ArrayList<>(specialRequirements);
@@ -52,8 +53,8 @@ public class RescueIncident implements Comparable<RescueIncident>{
         return animal;
     }
 
-    public int getNumberOfanimals() {
-        return numberOfanimals;
+    public int getNumberOfAnimals() {
+        return numberOfAnimals;
     }
 
     public String getLocation() {
@@ -65,7 +66,11 @@ public class RescueIncident implements Comparable<RescueIncident>{
     }
 
     public List<String> getSpecialRequirements() {
-        return new ArrayList<>(specialRequirements);
+        return Collections.unmodifiableList(specialRequirements);
+    }
+
+    public String getSpecialRequirementsText() {
+        return specialRequirements.isEmpty()? " ": String.join("; ",specialRequirements);
     }
 
     public Reporter getReporter() {
@@ -96,7 +101,7 @@ public class RescueIncident implements Comparable<RescueIncident>{
         StringBuilder sb = new StringBuilder();
         sb.append("Incident ID: ").append(incidentID).append('\n');
         sb.append("Reported at: ").append(reportedAt.toString().replace('T',' ')).append('\n');
-        sb.append("Animal: ").append(animal.describe()).append("x").append(numberOfanimals).append('\n');
+        sb.append("Animal: ").append(animal.describe()).append("x").append(numberOfAnimals).append('\n');
         sb.append("Location: ").append(location).append('\n');
         sb.append("Immediate danger: ").append(immediateDanger ? "Yes": "No").append('\n');
         sb.append("Special needs: ").append(specialRequirements.isEmpty() ? "None": getSpecialRequirementsText()).append('\n');

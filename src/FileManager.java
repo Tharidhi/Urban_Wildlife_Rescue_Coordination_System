@@ -72,8 +72,8 @@ import java.util.Set;
                     List<String> f = CsvUtil.parseLine(line);
                     requireFieldCount(f, TEAM_HEADER.size());
                     RescueTeam team = parseTeam(f);
-                    if (!seen.add(team.getTeamId())) {
-                        throw new InvalidTeamException("Duplicate team ID " + team.getTeamId());
+                    if (!seen.add(team.getTeamID())) {
+                        throw new InvalidTeamException("Duplicate team ID " + team.getTeamID());
                     }
                     result.addItem(team);
                 } catch (RescueException | RuntimeException e) {
@@ -235,7 +235,7 @@ import java.util.Set;
 
         public void saveTeams(Collection<RescueTeam> teams) throws FileOperationException {
             List<RescueTeam> sorted = new ArrayList<>(teams);
-            sorted.sort(Comparator.comparing(RescueTeam::getTeamId));
+            sorted.sort(Comparator.comparing(RescueTeam::getTeamID));
             List<String> lines = new ArrayList<>();
             lines.add(CsvUtil.toLine(TEAM_HEADER));
             for (RescueTeam t : sorted) {
@@ -268,7 +268,7 @@ import java.util.Set;
                         i.getReporter().getPhone(), i.getReporter().getEmail(),
                         i.isAssessed() ? String.valueOf(i.getPriorityScore()) : "",
                         i.isAssessed() ? i.getPriorityCategory().name() : "", i.getStatus().name(),
-                        i.getAssignedTeam() == null ? "" : i.getAssignedTeam().getTeamId(),
+                        i.getAssignedTeam() == null ? "" : i.getAssignedTeam().getTeamID(),
                         i.getReportedAt().format(DateTimeFormatter.ISO_LOCAL_DATE_TIME))));
             }
             writeAtomically(incidentFile, lines);

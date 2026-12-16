@@ -166,7 +166,7 @@ import java.util.Set;
             String incidentId = prompt("Incident ID");
             String teamId = prompt("Team ID");
             RescueIncident i = coordinator.assignTeam(incidentId, teamId);
-            System.out.println("  " + i.getIncidentID() + " assigned to " + i.getAssignedTeam().getTeamId() + " "
+            System.out.println("  " + i.getIncidentID() + " assigned to " + i.getAssignedTeam().getTeamID() + " "
                     + i.getAssignedTeam().getTeamName());
         }
 
@@ -254,7 +254,7 @@ import java.util.Set;
                 System.out.printf("%-9s %-24s %-9s %-30s %-6s %-18s%n", i.getIncidentID(),
                         i.getAnimal().describe() + " x" + i.getNumberOfAnimals(),
                         i.isAssessed() ? i.getPriorityCategory().getLabel() : "-", loc,
-                        i.getAssignedTeam() == null ? "-" : i.getAssignedTeam().getTeamId(), i.getStatus().getLabel());
+                        i.getAssignedTeam() == null ? "-" : i.getAssignedTeam().getTeamID(), i.getStatus().getLabel());
             }
         }
 

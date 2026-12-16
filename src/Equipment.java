@@ -78,7 +78,7 @@ public class Equipment {
     public boolean isSuitableFor(AnimalType animalType){
         return suitableFor.contains(animalType);
     }
-    public boolean matchesRequirment(String requirement){
+    public boolean matchesRequirement(String requirement){
         String r = requirement == null? "" : requirement.trim().toLowerCase();
         if (r.isEmpty()){
             return true;

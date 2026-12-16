@@ -119,7 +119,7 @@ public class RescueTeam {
         }
     }
 
-    public String getTeamId() {
+    public String getTeamID() {
         return teamID;
     }
 
